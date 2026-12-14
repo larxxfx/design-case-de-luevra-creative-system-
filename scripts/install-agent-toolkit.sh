@@ -33,6 +33,11 @@ rm -rf .claude/skills/scroll-craft .agents/skills/scroll-craft
 cp -R "$SCROLL_SKILL" .claude/skills/scroll-craft
 cp -R "$SCROLL_SKILL" .agents/skills/scroll-craft
 
+# Install this repository's reusable audit skill.
+mkdir -p .claude/skills/design-intelligence .agents/skills/design-intelligence
+cp "$ROOT/skills/design-intelligence/SKILL.md" .claude/skills/design-intelligence/SKILL.md
+cp "$ROOT/skills/design-intelligence/SKILL.md" .agents/skills/design-intelligence/SKILL.md
+
 echo
 echo "Agent toolkit installation completed."
 echo "Restart Claude Code/Codex sessions so newly installed skills are discovered."
