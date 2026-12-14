@@ -2,7 +2,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
+TARGET="${1:-$ROOT}"
+[[ -d "$TARGET" ]] || { echo "Target project directory does not exist: $TARGET" >&2; exit 1; }
+TARGET="$(cd "$TARGET" && pwd)"
+cd "$TARGET"
 
 command -v git >/dev/null 2>&1 || { echo "Git is required." >&2; exit 1; }
 command -v npx >/dev/null 2>&1 || { echo "Node.js/npm (npx) is required." >&2; exit 1; }
@@ -33,12 +36,12 @@ rm -rf .claude/skills/scroll-craft .agents/skills/scroll-craft
 cp -R "$SCROLL_SKILL" .claude/skills/scroll-craft
 cp -R "$SCROLL_SKILL" .agents/skills/scroll-craft
 
-# Install this repository's reusable audit skill.
+# Install the shared Design Intelligence audit skill from this engine checkout.
 mkdir -p .claude/skills/design-intelligence .agents/skills/design-intelligence
 cp "$ROOT/skills/design-intelligence/SKILL.md" .claude/skills/design-intelligence/SKILL.md
 cp "$ROOT/skills/design-intelligence/SKILL.md" .agents/skills/design-intelligence/SKILL.md
 
 echo
-echo "Agent toolkit installation completed."
+echo "Design and agent toolkit installed in: $TARGET"
 echo "Restart Claude Code/Codex sessions so newly installed skills are discovered."
-echo "Run the project checks before accepting any generated implementation."
+echo "Run a read-only Design Intelligence audit before making implementation changes."
