@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
-TARGET="\${1:-$ROOT}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TARGET="${1:-$ROOT}"
 [[ -d "$TARGET" ]] || { echo "Target project directory does not exist: $TARGET" >&2; exit 1; }
 TARGET="$(cd "$TARGET" && pwd)"
 cd "$TARGET"
