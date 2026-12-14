@@ -83,6 +83,16 @@ This permission covers selecting and using specialist skills for analysis, desig
 EOF
 )
 
+# Make the eighth system available in this repository checkout as well.
+for destination in ".claude/skills/design-intelligence" ".agents/skills/design-intelligence"; do
+  if [[ -e "$destination/SKILL.md" ]]; then
+    echo "Existing $destination/SKILL.md found; preserving it."
+  else
+    mkdir -p "$destination"
+    cp "$ROOT/skills/design-intelligence/SKILL.md" "$destination/SKILL.md"
+  fi
+done
+
 for instruction_file in "CLAUDE.md" "AGENTS.md"; do
   if [[ -f "$instruction_file" ]]; then
     if ! grep -Fq "BEGIN SHARED AGENT TOOLKIT RULES" "$instruction_file"; then
