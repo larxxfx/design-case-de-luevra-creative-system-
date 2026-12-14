@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TARGET="${1:-$ROOT}"
+ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
+TARGET="\${1:-$ROOT}"
 [[ -d "$TARGET" ]] || { echo "Target project directory does not exist: $TARGET" >&2; exit 1; }
 TARGET="$(cd "$TARGET" && pwd)"
 cd "$TARGET"
@@ -31,17 +31,52 @@ git clone --depth 1 https://github.com/nateherkai/scroll-craft.git "$TMP_DIR/scr
 SCROLL_SKILL="$TMP_DIR/scroll-craft/plugins/nateherk-design/skills/scroll-craft"
 test -f "$SCROLL_SKILL/SKILL.md" || { echo "Scroll Craft skill source not found." >&2; exit 1; }
 
-mkdir -p .claude/skills .agents/skills
-rm -rf .claude/skills/scroll-craft .agents/skills/scroll-craft
-cp -R "$SCROLL_SKILL" .claude/skills/scroll-craft
-cp -R "$SCROLL_SKILL" .agents/skills/scroll-craft
+# Preserve existing skills and local customizations; never remove directories.
+for destination in ".claude/skills/scroll-craft" ".agents/skills/scroll-craft"; do
+  if [[ -e "$destination" ]]; then
+    echo "Existing $destination found; preserving it."
+  else
+    mkdir -p "$(dirname "$destination")"
+    cp -R "$SCROLL_SKILL" "$destination"
+  fi
+done
 
-# Install the shared Design Intelligence audit skill from this engine checkout.
-mkdir -p .claude/skills/design-intelligence .agents/skills/design-intelligence
-cp "$ROOT/skills/design-intelligence/SKILL.md" .claude/skills/design-intelligence/SKILL.md
-cp "$ROOT/skills/design-intelligence/SKILL.md" .agents/skills/design-intelligence/SKILL.md
+for destination in ".claude/skills/design-intelligence/SKILL.md" ".agents/skills/design-intelligence/SKILL.md"; do
+  if [[ -e "$destination" ]]; then
+    echo "Existing $destination found; preserving it."
+  else
+    mkdir -p "$(dirname "$destination")"
+    cp "$ROOT/skills/design-intelligence/SKILL.md" "$destination"
+  fi
+done
 
-echo
+RULES_TEXT=$(cat <<'EOF'
+<!-- BEGIN SHARED AGENT TOOLKIT RULES -->
+## Shared Agent Toolkit — automatic routing
+
+For every relevant task, automatically inspect and use the installed specialist skills without asking the user which one to invoke:
+- Design DNA for approved reference analysis, design-token extraction and project-specific visual profiles.
+- Taste Skill for art direction, layout, typography, imagery and frontend polish.
+- Scroll Craft only when scroll-led storytelling or scroll-driven motion materially serves the brief.
+- Anthropic frontend-design for frontend design; webapp-testing for browser verification; skill-creator only for authoring/refining skills.
+- Design Intelligence for project discovery, audits and evidence-backed quality reports.
+
+Read AI_TOOLKIT.md, the project's own instructions, and .design-intelligence/project.yml when present. The active project's approved identity and constraints always outrank generic defaults. If a skill is missing or unavailable, state that accurately; never claim it ran. Do not ask permission to select or invoke a relevant installed skill.
+
+This permission covers selecting and using specialist skills for analysis, design, coding assistance and testing. It does not authorize destructive changes, paid API usage, purchases, production data changes, merging, deployment, DNS/domain changes or publishing. Preserve existing files and local customizations.
+<!-- END SHARED AGENT TOOLKIT RULES -->
+EOF
+)
+
+for instruction_file in "CLAUDE.md" "AGENTS.md"; do
+  if [[ -f "$instruction_file" ]]; then
+    if ! grep -Fq "BEGIN SHARED AGENT TOOLKIT RULES" "$instruction_file"; then
+      printf '\n%s\n' "$RULES_TEXT" >> "$instruction_file"
+    fi
+  else
+    printf '%s\n' "$RULES_TEXT" > "$instruction_file"
+  fi
+done
+
 echo "Design and agent toolkit installed in: $TARGET"
-echo "Restart Claude Code/Codex sessions so newly installed skills are discovered."
-echo "Run a read-only Design Intelligence audit before making implementation changes."
+echo "Restart Claude Code/Codex sessions and verify actual skill discovery/invocation."
