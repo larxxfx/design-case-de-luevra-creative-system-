@@ -1,45 +1,71 @@
 # Agent design toolkit
 
-This repository uses four upstream agent systems as an opt-in, locally installed toolchain. The integration keeps upstream code in its own repositories and installs the skills into the local agent workspace; it does not vendor or silently fork their source.
+This repository uses four upstream agent systems as an opt-in, locally installed toolchain and hosts a reusable Design Intelligence audit workflow. Upstream code remains in its original repositories; this project does not silently vendor or fork it.
 
 ## Upstream systems and roles
 
-| System | Upstream | Role in this project |
+| System | Upstream | Role |
 |---|---|---|
-| Design DNA | https://github.com/zanwei/design-dna | Extract reference screenshots/pages into reusable design tokens, qualitative style and effects profile. |
-| Anthropic Skills | https://github.com/anthropics/skills | Use the `frontend-design`, `webapp-testing` and `skill-creator` skills as focused workflows. |
-| Taste Skill | https://github.com/Leonxlnx/taste-skill | Frontend art direction, authentic imagery, layout and browser-based quality gates. |
-| Scroll Craft | https://github.com/nateherkai/scroll-craft | Selective scroll-led storytelling, depth planning, responsive motion and scroll verification. |
+| Design DNA | https://github.com/zanwei/design-dna | Extract approved reference screenshots/pages into reusable design tokens and style profiles. |
+| Anthropic Skills | https://github.com/anthropics/skills | `frontend-design`, `webapp-testing` and `skill-creator` workflows. |
+| Taste Skill | https://github.com/Leonxlnx/taste-skill | Frontend art direction, authentic imagery, layout and browser quality gates. |
+| Scroll Craft | https://github.com/nateherkai/scroll-craft | Selective scroll-led storytelling, depth planning, responsive motion and verification. |
+| Design Intelligence | This repository | Cross-project audit procedure, project profiles, report schema and portfolio dashboard. |
 
-## Install
+## Install the upstream toolkit
 
-From the repository root, run:
+From the repository root:
 
 ```bash
 bash scripts/install-agent-toolkit.sh
 ```
 
-The installer uses the Agent Skills CLI for Design DNA, Taste Skill and the selected Anthropic skills. It also places the complete Scroll Craft skill folder in both Claude Code and Codex project skill directories. It requires Git, Node.js/npm and network access. Review upstream repositories and licenses before updating; rerun the installer to refresh.
+Requirements: Git, Node.js/npm and network access. Restart Claude Code/Codex after installation. The script has not been executed as part of this documentation change; verify the installed skill list on the target machine.
+
+## Install the shared audit engine into any project
+
+```bash
+bash scripts/install-project-adapter.sh /absolute/path/to/project case-de-luevra
+# profiles: case-de-luevra, kesimup, zebit, kats
+```
+
+The adapter installs the Design Intelligence skill for Claude Code and Codex and writes the selected profile to `.design-intelligence/project.yml`. Existing profile/skill files are not overwritten unless `--force` is passed.
+
+## Run an audit
+
+Open the target project in Claude Code or Codex and ask:
+
+```text
+Run a Design Intelligence audit. Read .design-intelligence/project.yml first.
+Keep it read-only. Inspect the repository and running UI, capture desktop,
+tablet and mobile evidence, and save report.md, report.json and screenshots
+under .design-intelligence/reports/<audit-id>/.
+```
+
+Build a portfolio dashboard from multiple checkouts:
+
+```bash
+node scripts/build-dashboard.mjs /path/to/case-project /path/to/kesimup /path/to/zebit /path/to/kats
+```
+
+The dashboard is generated locally from report JSON and available screenshots; it has no live production connection.
 
 ## Required execution order
 
-1. Read this file and the project's `CLAUDE.md` before changing implementation.
-2. For a visual reference task, use Design DNA first and save the resulting profile under `design/` only when the task calls for a reusable profile.
+1. Read this file, `DESIGN-INTELLIGENCE.md` and the target project's instructions/profile.
+2. For reference-led design work, use Design DNA first and save reusable profiles only when useful.
 3. Use Taste Skill for page-level art direction and implementation critique.
-4. Use Scroll Craft only when the brief benefits from scroll-driven storytelling; it is not a mandate to add complex motion to every page.
-5. Use Anthropic `frontend-design` for distinctive UI decisions and `webapp-testing` for browser verification. Use `skill-creator` only when creating or tuning agent skills.
-6. Run the project's existing checks and browser tests. Report commands actually run and their results.
+4. Use Scroll Craft only when the brief benefits from scroll-led storytelling; it is not a mandate to add complex motion.
+5. Use Anthropic `frontend-design` for distinctive UI decisions and `webapp-testing` for browser verification. Use `skill-creator` only for skill authoring.
+6. Run existing project checks and report commands actually run and their results.
 
 ## Project-specific precedence and safety
 
-The existing product, brand, content, architecture, accessibility and performance requirements always outrank generic upstream skill defaults. In particular:
+The target project's approved product, brand, content, architecture, accessibility and performance requirements always outrank generic upstream defaults. Use the matching profile in `profiles/projects.yml`; never apply Case De Luevra styling to KesimUp, ZeBit, KATS or future projects by default.
 
-- Preserve the approved burgundy velvet visual identity, editorial typography and restrained champagne-gold accents.
-- Do not introduce gradients, glows, cartoon/AI-looking imagery, gratuitous 3D, generic template sections or motion that harms clarity.
-- Do not redesign or replace approved pages unless explicitly requested.
-- Preserve verified product data, Shopier-only checkout, honest 360-degree availability and the static/dependency-light architecture.
-- Honor reduced-motion preferences and separately art-direct/test phone and iPad layouts.
-- Never treat an upstream skill's example content, asset, palette or page layout as this brand's approved design.
-- Never merge, deploy, alter DNS/production settings or spend money without explicit approval.
-
-These are integration references, not a claim that skills have already been installed on every developer machine. The installer must be run in each local checkout/agent environment.
+- Audit mode is read-only. Do not change application source, assets, dependencies, environment variables, production data, DNS or hosting during an audit.
+- Never invent product facts, imagery, scores, Lighthouse metrics, accessibility conformance or browser coverage.
+- Keep screenshots/reports free of secrets, customer records and sensitive personal data.
+- Honor reduced-motion preferences and inspect mobile/tablet layouts.
+- Never merge, deploy, alter DNS/production settings, publish, purchase or incur paid API usage without explicit approval.
+- Implementation is a separate user-approved phase on a feature branch with tests and before/after evidence.
