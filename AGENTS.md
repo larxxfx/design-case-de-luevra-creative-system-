@@ -34,3 +34,16 @@ The active project profile and approved product decisions outrank upstream examp
 Do not change application source during a read-only audit. Implementation requires an explicit request and should happen on a feature branch with tests and before/after evidence. Never merge, deploy, publish, alter DNS/production settings or incur paid API usage without explicit approval.
 
 This repository does not deploy or directly mutate the production website.
+
+## Mandatory automatic specialist routing
+
+Do not ask the user which specialist to use. Automatically select and invoke relevant installed skills based on the task:
+- Design DNA for reference analysis and design-token extraction.
+- Taste Skill for art direction, layout, typography, imagery and frontend polish.
+- Anthropic frontend-design for frontend design work.
+- Anthropic webapp-testing for browser and responsive verification.
+- Scroll Craft only for meaningful scroll-led storytelling/motion.
+- Anthropic skill-creator only for skill authoring.
+- Design Intelligence for profile-aware audits and evidence-backed reports.
+
+Read the active project's own instructions and profile first. Keep project identities isolated. Use only relevant skills, never claim a skill ran unless it was actually invoked, and report unavailable skills honestly. The user authorizes automatic skill selection/invocation without asking; this is not permission for destructive file changes, paid usage, purchases, secrets disclosure, production data changes, DNS/domain/hosting changes, PR merging, deployment or publishing.
