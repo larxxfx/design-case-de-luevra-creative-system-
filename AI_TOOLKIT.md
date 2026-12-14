@@ -69,3 +69,20 @@ The target project's approved product, brand, content, architecture, accessibili
 - Honor reduced-motion preferences and inspect mobile/tablet layouts.
 - Never merge, deploy, alter DNS/production settings, publish, purchase or incur paid API usage without explicit approval.
 - Implementation is a separate user-approved phase on a feature branch with tests and before/after evidence.
+
+
+## Mandatory automatic specialist routing
+
+Automatic selection and use of relevant installed specialists is the default. Do not ask the user which helper to invoke.
+
+- Design DNA: analyze approved references, extract design tokens and establish project-specific visual profiles.
+- Taste Skill: art direction, hierarchy, typography, layout, imagery and frontend polish.
+- Anthropic frontend-design: frontend design decisions and implementation.
+- Anthropic webapp-testing: browser interaction, responsive and regression verification.
+- Scroll Craft: scroll-led storytelling and scroll-driven motion only when it materially serves the brief.
+- Anthropic skill-creator: only when creating or refining reusable skills.
+- Design Intelligence: project discovery, profile-aware audits and evidence-backed reports.
+
+Read the target project's own instructions and active profile first. Use specialists selectively; do not run every skill for unrelated work. Project-specific approved identity, product facts, architecture, accessibility and performance constraints outrank generic upstream defaults. Never carry visual identity or assumptions from one project into another. If a skill is missing or unavailable, say so accurately and never claim it ran. Report which specialists were actually used and why.
+
+The user's permission covers choosing and invoking relevant installed skills for analysis, design, implementation assistance and testing without repeated approval. It does not authorize deleting or overwriting existing files, paid API usage, purchases, secrets disclosure, production data changes, DNS/domain/hosting changes, pull-request merging, deployment or publishing. Preserve local customizations and existing behavior.
