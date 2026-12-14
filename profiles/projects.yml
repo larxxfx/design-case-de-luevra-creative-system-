@@ -76,3 +76,20 @@ kats:
     - "Respect persistent storage and data integrity."
     - "Keep the interface fast and usable during repeated daily sessions."
   critical_journeys: ["open daily plan", "mark a topic complete", "record question count and study time", "review progress", "resume previous session"]
+
+
+new-project:
+  display_name: "New project — derive profile from repository"
+  product_type: "Determine from repository evidence; do not guess."
+  market: "Determine from project documentation; mark unknown when absent."
+  language: []
+  visual_direction:
+    identity: "Do not inherit Case De Luevra, KesimUp, ZeBit or KATS styling. Derive only from approved project references and existing product UI."
+    typography: "Inspect existing fonts and brand guidance; do not invent a brand system."
+    imagery: "Use verified project assets and authentic imagery; do not fabricate product facts or source assets."
+    avoid: ["copying another portfolio project's identity", "unverified assumptions", "unrequested redesign"]
+  product_constraints:
+    - "Inspect README, product documentation, source code, assets and existing UI before editing this profile."
+    - "Replace this starter with evidence-backed project-specific constraints before substantive design implementation."
+    - "Preserve existing behavior and user work; ask only when a genuinely blocking product decision cannot be inferred safely."
+  critical_journeys: []
