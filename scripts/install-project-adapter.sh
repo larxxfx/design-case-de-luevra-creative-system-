@@ -37,7 +37,7 @@ done
 
 mkdir -p "$TARGET/.design-intelligence" "$TARGET/.claude/skills/design-intelligence" "$TARGET/.agents/skills/design-intelligence"
 if [[ ! -f "$TARGET/.design-intelligence/.gitignore" ]]; then
-  printf 'reports/\\n' > "$TARGET/.design-intelligence/.gitignore"
+  printf 'reports/\n' > "$TARGET/.design-intelligence/.gitignore"
 fi
 {
   printf 'active_profile: %s\n' "$PROFILE"
