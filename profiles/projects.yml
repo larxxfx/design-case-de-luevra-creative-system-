@@ -45,7 +45,6 @@ kesimup:
 
 zebit:
   display_name: "ZeBit"
-  repository: "larxxfx/ZeBit"
   product_type: "Personalized lifestyle, sport and wellness application"
   market: "Türkiye / international"
   language: ["tr", "fr", "en"]
@@ -64,7 +63,6 @@ zebit:
 
 kats:
   display_name: "KATS"
-  repository: "larxxfx/KATS"
   product_type: "YKS study planning and progress tracking PWA"
   market: "Türkiye"
   language: ["tr"]
