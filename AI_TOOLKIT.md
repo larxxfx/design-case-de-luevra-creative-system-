@@ -86,3 +86,14 @@ Automatic selection and use of relevant installed specialists is the default. Do
 Read the target project's own instructions and active profile first. Use specialists selectively; do not run every skill for unrelated work. Project-specific approved identity, product facts, architecture, accessibility and performance constraints outrank generic upstream defaults. Never carry visual identity or assumptions from one project into another. If a skill is missing or unavailable, say so accurately and never claim it ran. Report which specialists were actually used and why.
 
 The user's permission covers choosing and invoking relevant installed skills for analysis, design, implementation assistance and testing without repeated approval. It does not authorize deleting or overwriting existing files, paid API usage, purchases, secrets disclosure, production data changes, DNS/domain/hosting changes, pull-request merging, deployment or publishing. Preserve local customizations and existing behavior.
+
+
+## Bootstrap any future project
+
+For a new repository, use the neutral new-project profile; never borrow an existing project's identity:
+
+```bash
+bash scripts/install-project-adapter.sh /absolute/path/to/new-project new-project
+```
+
+Then inspect that repository's README, existing instructions, source, assets and running UI. Replace the starter values in .design-intelligence/project.yml with evidence-backed project-specific product constraints, brand direction and critical journeys before substantive design work. Keep unknowns explicit; do not invent a brand or product facts. The adapter accepts any profile key registered in profiles/projects.yml.
