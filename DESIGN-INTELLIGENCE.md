@@ -73,3 +73,14 @@ Use 0–100 only when there is enough evidence. Score these dimensions independe
 - Treat upstream skills as specialist tools, not as permission to override the project profile.
 - Respect legal/licensing requirements and review upstream skill changes before updating.
 - Do not merge, deploy, publish, purchase or incur paid API usage without explicit approval.
+
+
+## New project bootstrap
+
+Use the neutral profile for every future repository:
+
+```bash
+bash scripts/install-project-adapter.sh /absolute/path/to/new-project new-project
+```
+
+After installation, inspect the project's documentation, code, assets and existing UI; update .design-intelligence/project.yml with verified project-specific constraints before implementation. Never reuse another project's brand identity by default. The adapter accepts any profile registered in profiles/projects.yml.
