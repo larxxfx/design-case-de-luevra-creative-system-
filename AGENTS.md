@@ -47,3 +47,8 @@ Do not ask the user which specialist to use. Automatically select and invoke rel
 - Design Intelligence for profile-aware audits and evidence-backed reports.
 
 Read the active project's own instructions and profile first. Keep project identities isolated. Use only relevant skills, never claim a skill ran unless it was actually invoked, and report unavailable skills honestly. The user authorizes automatic skill selection/invocation without asking; this is not permission for destructive file changes, paid usage, purchases, secrets disclosure, production data changes, DNS/domain/hosting changes, PR merging, deployment or publishing.
+
+
+## Future project bootstrap
+
+For any new repository, run the project adapter with the neutral new-project profile. Then inspect the repository and update .design-intelligence/project.yml with evidence-backed project-specific identity, constraints and user journeys before substantive design work. Do not inherit another project's design system. The adapter accepts any profile key registered in profiles/projects.yml.
