@@ -29,7 +29,7 @@ bash scripts/install-project-adapter.sh /absolute/path/to/project case-de-luevra
 # valid profile keys: case-de-luevra, kesimup, zebit, kats
 ```
 
-The installer creates `.design-intelligence/project.yml` and copies the Design Intelligence skill into `.claude/skills/` and `.agents/skills/`. It refuses to overwrite an existing project profile unless `--force` is explicitly supplied.
+The adapter creates `.design-intelligence/project.yml`, installs the four upstream specialist skills plus the Design Intelligence skill for Claude Code and Codex, and copies the project-specific profile. It refuses to overwrite an existing project profile or Design Intelligence skill unless `--force` is explicitly supplied.
 
 Then open the target project in Claude Code or Codex and ask:
 
