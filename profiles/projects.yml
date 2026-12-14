@@ -57,7 +57,7 @@ zebit:
     - "Preserve distinct approved women's and men's experiences: Luli and ORBIT."
     - "Keep private, user-specific content behind server-authorized access."
     - "Support Turkish, French and English."
-    - "Treat health and cycle-related data as sensitive; never expose it in audit screenshots or reports."
+    - "Treat sensitive health and wellness data as private; never expose it in audit screenshots or reports."
     - "Prioritize understandable, low-friction workflows and clear consent."
   critical_journeys: ["onboarding and profile mode", "daily dashboard", "sport dashboard", "AI Coach interaction", "language/theme switching"]
 
