@@ -1,0 +1,80 @@
+# Shared project profiles. Use only the profile matching the target repository.
+# Update a profile only when the product owner approves a change to its visual/product direction.
+
+case-de-luevra:
+  display_name: "Case De Luevra"
+  repository: "larxxfx/Case-De-Louvre"
+  product_type: "Premium ecommerce for phone cases and accessories"
+  market: "Türkiye"
+  language: ["tr"]
+  visual_direction:
+    materials: ["burgundy velvet fabric", "marble", "champagne-gold metal"]
+    palette: ["deep burgundy", "warm cream", "champagne gold", "marble neutrals"]
+    typography: "premium editorial serif headings with restrained readable sans-serif UI"
+    imagery: "realistic premium product photography; authentic product imagery only"
+    motion: ["cinematic editorial scroll transitions", "controlled product showcase", "subtle fabric movement"]
+    avoid: ["AI-looking imagery", "gradients", "glow", "cartoon/illustration style", "gratuitous 3D", "generic ecommerce templates"]
+  product_constraints:
+    - "Preserve the existing site and its approved burgundy velvet identity."
+    - "Do not rename the repository or change public brand naming without explicit approval."
+    - "Do not invent product variants, prices, availability, materials or product imagery."
+    - "Shopier remains the checkout destination unless explicitly changed."
+    - "Homepage must retain the approved brand-led presentation; do not insert an unrequested product catalog."
+    - "Phone and tablet layouts are first-class; respect reduced motion."
+  critical_journeys: ["homepage discovery", "product detail", "product imagery/360-degree experience when genuinely available", "Shopier checkout handoff"]
+
+kesimup:
+  display_name: "KesimUp"
+  repository: "larxxfx/KesimUp"
+  product_type: "Appointment booking and business management platform"
+  market: "Türkiye"
+  language: ["tr"]
+  visual_direction:
+    materials: ["natural photography", "fabric/material textures where appropriate"]
+    palette: ["black", "anthracite", "cream", "restrained bronze accent"]
+    typography: "professional, premium and highly legible"
+    imagery: "real spaces, people and materials under natural light; avoid synthetic-looking stock"
+    iconography: "SVG line icons"
+    avoid: ["gradients", "glow", "blur", "3D icons", "childish visuals", "AI-looking imagery"]
+  product_constraints:
+    - "Keep the interface premium, professional and mobile-first."
+    - "Use only approved categories: Berber, Kuaför, Güzellik Merkezi, Spa ve Masaj, Fitness, Tırnak Stüdyosu, Dövme ve Piercing."
+    - "Protect booking, availability, staff schedules and business data flows."
+    - "Do not fabricate business listings, reviews, appointment slots or revenue."
+  critical_journeys: ["discover a business", "select service/staff", "view live availability", "book appointment", "business manage schedule", "admin operations"]
+
+zebit:
+  display_name: "ZeBit"
+  repository: "larxxfx/ZeBit"
+  product_type: "Personalized lifestyle, sport and wellness application"
+  market: "Türkiye / international"
+  language: ["tr", "fr", "en"]
+  visual_direction:
+    palette: ["pudra", "cream", "sage green", "dark grey", "night blue"]
+    themes: ["system default", "light/pastel", "night blue"]
+    typography: "calm, clear and contemporary"
+    avoid: ["overloaded dashboards", "unnecessary complexity", "unapproved disclosure of private user-specific content"]
+  product_constraints:
+    - "Preserve distinct approved women's and men's experiences: Luli and ORBIT."
+    - "Keep private, user-specific content behind server-authorized access."
+    - "Support Turkish, French and English."
+    - "Treat health and cycle-related data as sensitive; never expose it in audit screenshots or reports."
+    - "Prioritize understandable, low-friction workflows and clear consent."
+  critical_journeys: ["onboarding and profile mode", "daily dashboard", "sport dashboard", "AI Coach interaction", "language/theme switching"]
+
+kats:
+  display_name: "KATS"
+  repository: "larxxfx/KATS"
+  product_type: "YKS study planning and progress tracking PWA"
+  market: "Türkiye"
+  language: ["tr"]
+  visual_direction:
+    typography: "highly legible, focused and calm"
+    layout: "mobile-first study dashboard with clear hierarchy and low cognitive load"
+    avoid: ["gamification clutter", "childish visuals", "unnecessary motion", "dense unreadable dashboards"]
+  product_constraints:
+    - "Must work well on mobile and iPad Safari."
+    - "Preserve daily plan, lesson/subtopic tracking, completion, question count, study time and progress."
+    - "Respect persistent storage and data integrity."
+    - "Keep the interface fast and usable during repeated daily sessions."
+  critical_journeys: ["open daily plan", "mark a topic complete", "record question count and study time", "review progress", "resume previous session"]
