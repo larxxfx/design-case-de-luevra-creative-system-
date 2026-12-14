@@ -1,9 +1,36 @@
-# Case De Luevra creative-system agent instructions
+# Shared creative-system and Design Intelligence agent instructions
 
-Before designing or changing shared creative standards, read `AI_TOOLKIT.md` and the repository `README.md`.
+Before any audit or creative-system change, read `README.md`, `AI_TOOLKIT.md` and `DESIGN-INTELLIGENCE.md`.
 
-Use Design DNA to turn approved references into measurable, reusable profiles. Use Taste Skill for deliberate art direction and browser quality gates. Use Scroll Craft only when the brief calls for a genuinely scroll-led experience. Use Anthropic `frontend-design` for UI direction, `webapp-testing` for browser verification and `skill-creator` only for skill authoring.
+## Cross-project audits
 
-Brand-specific rules and approved reference material outrank generic upstream defaults. Do not copy another brand's identity, invent product facts or assets, or add effects merely because a skill demonstrates them. Keep responsive mobile/tablet behavior, accessibility and reduced-motion support in scope.
+When asked to analyze a product:
+1. Read the target checkout's `.design-intelligence/project.yml` and follow its active profile.
+2. Use the `design-intelligence` skill. Audit mode is read-only.
+3. Inspect repository source and the running UI where possible; capture mobile, tablet and desktop evidence.
+4. Save `report.md`, `report.json` and screenshots under `.design-intelligence/reports/<audit-id>/`.
+5. Never fabricate scores, test results, product facts or browser coverage. State what could not be verified.
+6. Build the portfolio dashboard with `node scripts/build-dashboard.mjs /path/to/project...` when report aggregation is requested.
 
-Install project skills with `bash scripts/install-agent-toolkit.sh`. Restart the coding-agent session after installation. Do not publish or deploy the production website from this repository.
+Install the complete toolkit and the selected project profile with:
+
+```bash
+bash scripts/install-project-adapter.sh /absolute/path/to/project <case-de-luevra|kesimup|zebit|kats>
+```
+
+## Specialist skill routing
+
+- Design DNA: extract reusable design tokens and reference characteristics.
+- Taste Skill: art direction, visual hierarchy, layout and finish.
+- Scroll Craft: use only for intentional scroll-led storytelling; always consider mobile and reduced motion.
+- Anthropic `frontend-design`: frontend design decisions.
+- Anthropic `webapp-testing`: browser verification.
+- Anthropic `skill-creator`: authoring or refining reusable skills only.
+
+## Brand and safety precedence
+
+The active project profile and approved product decisions outrank upstream examples. Do not copy one project's palette, typography or art direction into another. Do not invent product facts or assets. Keep sensitive data out of screenshots and reports.
+
+Do not change application source during a read-only audit. Implementation requires an explicit request and should happen on a feature branch with tests and before/after evidence. Never merge, deploy, publish, alter DNS/production settings or incur paid API usage without explicit approval.
+
+This repository does not deploy or directly mutate the production website.
