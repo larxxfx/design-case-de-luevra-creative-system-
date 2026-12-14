@@ -10,15 +10,16 @@ for arg in "${@:3}"; do
 done
 
 usage() {
-  echo "Usage: $0 /path/to/project <case-de-luevra|kesimup|zebit|kats> [--force]" >&2
+  echo "Usage: $0 /path/to/project <profile-key> [--force]" >&2
   exit 2
 }
 [[ -n "$TARGET" && -n "$PROFILE" ]] || usage
 [[ -d "$TARGET" ]] || { echo "Target directory does not exist: $TARGET" >&2; exit 1; }
-case "$PROFILE" in
-  case-de-luevra|kesimup|zebit|kats) ;;
-  *) usage ;;
-esac
+if ! awk -v key="$PROFILE" '$0 == key ":" { found=1 } END { exit !found }' "$ROOT/profiles/projects.yml"; then
+  echo "Unknown profile '$PROFILE'. Available profiles:" >&2
+  awk '/^[^[:space:]#][^:]*:$/ { sub(/:$/, ""); print "  - " $0 }' "$ROOT/profiles/projects.yml" >&2
+  exit 2
+fi
 
 TARGET="$(cd "$TARGET" && pwd)"
 PROFILE_FILE="$TARGET/.design-intelligence/project.yml"
