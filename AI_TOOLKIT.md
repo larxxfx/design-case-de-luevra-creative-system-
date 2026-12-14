@@ -1,6 +1,6 @@
 # Agent design toolkit
 
-This repository uses four upstream agent systems as an opt-in, locally installed toolchain and hosts a reusable Design Intelligence audit workflow. Upstream code remains in its original repositories; this project does not silently vendor or fork it.
+This repository uses seven upstream specialist systems as an opt-in, locally installed toolchain and hosts the eighth system: the reusable Design Intelligence audit workflow. Upstream code remains in its original repositories; this project does not silently vendor or fork it.
 
 ## Upstream systems and roles
 
@@ -10,6 +10,10 @@ This repository uses four upstream agent systems as an opt-in, locally installed
 | Anthropic Skills | https://github.com/anthropics/skills | `frontend-design`, `webapp-testing` and `skill-creator` workflows. |
 | Taste Skill | https://github.com/Leonxlnx/taste-skill | Frontend art direction, authentic imagery, layout and browser quality gates. |
 | Scroll Craft | https://github.com/nateherkai/scroll-craft | Selective scroll-led storytelling, depth planning, responsive motion and verification. |
+| Impeccable | https://github.com/pbakaus/impeccable | Design critique, interface polish, audits and project-aware frontend guidance. |
+| GSAP Skills | https://github.com/greensock/gsap-skills | Official GSAP API, timelines, ScrollTrigger, framework integration and animation performance. |
+| Three.js Skills | https://github.com/CloudAI-X/threejs-skills | Current Three.js API, 3D scenes, PBR materials, lighting, loaders, interaction and performance. |
+| Design Intelligence | https://github.com/larxxfx/design-case-de-luevra-creative-system- | Project-aware audits, profiles, evidence-backed reports and portfolio quality tracking. |
 | Design Intelligence | This repository | Cross-project audit procedure, project profiles, report schema and portfolio dashboard. |
 
 ## Install the upstream toolkit
@@ -29,7 +33,7 @@ bash scripts/install-project-adapter.sh /absolute/path/to/project case-de-luevra
 # profiles: case-de-luevra, kesimup, zebit, kats
 ```
 
-The adapter writes the selected profile to `.design-intelligence/project.yml` and installs Design DNA, Taste Skill, the selected Anthropic skills, Scroll Craft and the Design Intelligence skill for Claude Code and Codex. Existing profile/Design Intelligence skill files are not overwritten unless `--force` is passed.
+The adapter writes the selected profile to `.design-intelligence/project.yml` and installs all seven upstream specialist systems plus the Design Intelligence skill for Claude Code and Codex. Existing profile/Design Intelligence skill files are not overwritten unless `--force` is passed.
 
 ## Run an audit
 
@@ -97,3 +101,13 @@ bash scripts/install-project-adapter.sh /absolute/path/to/new-project new-projec
 ```
 
 Then inspect that repository's README, existing instructions, source, assets and running UI. Replace the starter values in .design-intelligence/project.yml with evidence-backed project-specific product constraints, brand direction and critical journeys before substantive design work. Keep unknowns explicit; do not invent a brand or product facts. The adapter accepts any profile key registered in profiles/projects.yml.
+
+
+## Additional specialist routing — Impeccable, GSAP and Three.js
+
+- **Impeccable:** use for design critique, audit, polish and frontend quality improvements. Run /impeccable init when setting up a fresh project after installation. Its generic recommendations must never override the approved brand or product constraints.
+- **GSAP Skills:** use the relevant gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-react, gsap-plugins, gsap-performance, gsap-utils or gsap-frameworks skill when implementing or reviewing motion. Prefer GSAP only when it fits the existing stack; do not add the GSAP runtime package just because the skill is installed.
+- **Three.js Skills:** use relevant threejs-* skills only for a justified 3D scene, product viewer, lighting, materials, asset pipeline or performance task. Do not add Three.js/React Three Fiber dependencies or a 3D scene just because the skills are installed.
+- **Design Intelligence:** use the shared project profile and read-only audit workflow for cross-project quality audits. Keep project profiles isolated.
+
+Use reduced-motion alternatives, mobile/tablet fallbacks and performance budgets. 3D and scroll effects are opt-in per task, not global defaults.
