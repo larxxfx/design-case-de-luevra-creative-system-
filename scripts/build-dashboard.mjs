@@ -3,12 +3,22 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const args = process.argv.slice(2);
-const roots = args.filter((arg) => !arg.startsWith("--"));
-const outFlag = args.indexOf("--out");
-const output = outFlag >= 0 ? path.resolve(args[outFlag + 1]) : path.resolve("design-intelligence-dashboard.html");
-if (outFlag >= 0 && !args[outFlag + 1]) {
-  console.error("Missing path after --out");
-  process.exit(2);
+const roots = [];
+let output = path.resolve("design-intelligence-dashboard.html");
+for (let i = 0; i < args.length; i += 1) {
+  if (args[i] === "--out") {
+    if (!args[i + 1]) {
+      console.error("Missing path after --out");
+      process.exit(2);
+    }
+    output = path.resolve(args[i + 1]);
+    i += 1;
+  } else if (args[i].startsWith("--")) {
+    console.error(`Unknown option: ${args[i]}`);
+    process.exit(2);
+  } else {
+    roots.push(args[i]);
+  }
 }
 if (!roots.length) {
   console.error("Usage: node scripts/build-dashboard.mjs /path/to/project [project2 ...] [--out dashboard.html]");
