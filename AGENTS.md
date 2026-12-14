@@ -52,3 +52,13 @@ Read the active project's own instructions and profile first. Keep project ident
 ## Future project bootstrap
 
 For any new repository, run the project adapter with the neutral new-project profile. Then inspect the repository and update .design-intelligence/project.yml with evidence-backed project-specific identity, constraints and user journeys before substantive design work. Do not inherit another project's design system. The adapter accepts any profile key registered in profiles/projects.yml.
+
+
+## Additional specialist routing
+
+- Impeccable: design critique, audits and polish; do not let generic defaults override the active project profile.
+- GSAP Skills: use relevant official GSAP skills for timelines, ScrollTrigger, framework integration and animation performance. Do not add runtime dependencies without implementation need.
+- Three.js Skills: use relevant three.js skills for justified 3D scenes, lighting, materials, loaders, interactions and optimization. Do not add gratuitous 3D or dependencies.
+- Design Intelligence remains the profile-aware audit and reporting system.
+
+Always respect the active project's identity, mobile/tablet behavior, reduced-motion preferences, accessibility and performance budget.
