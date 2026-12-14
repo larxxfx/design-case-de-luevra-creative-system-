@@ -52,6 +52,9 @@ fi
 cp "$SKILL_SOURCE" "$TARGET/.claude/skills/design-intelligence/SKILL.md"
 cp "$SKILL_SOURCE" "$TARGET/.agents/skills/design-intelligence/SKILL.md"
 
+# Install the four upstream specialist skills plus the shared audit skill in the target checkout.
+bash "$ROOT/scripts/install-agent-toolkit.sh" "$TARGET"
+
 cat > "$TARGET/.design-intelligence/README.md" <<'EOF'
 # Design Intelligence project adapter
 
