@@ -1,0 +1,29 @@
+name: Design Intelligence validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate shell scripts
+        run: bash -n scripts/install-agent-toolkit.sh scripts/install-project-adapter.sh
+      - name: Validate dashboard script syntax
+        run: node --check scripts/build-dashboard.mjs
+      - name: Validate report schema JSON
+        run: python -m json.tool schemas/audit-report.schema.json > /dev/null
+      - name: Smoke-test empty portfolio dashboard
+        run: |
+          temp_dir="$(mktemp -d)"
+          mkdir -p "$temp_dir/demo-project"
+          node scripts/build-dashboard.mjs "$temp_dir/demo-project" --out "$temp_dir/dashboard.html"
+          test -s "$temp_dir/dashboard.html"
+          grep -q "Design Intelligence" "$temp_dir/dashboard.html"
