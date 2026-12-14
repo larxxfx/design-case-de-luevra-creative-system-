@@ -29,7 +29,7 @@ bash scripts/install-project-adapter.sh /absolute/path/to/project case-de-luevra
 # profiles: case-de-luevra, kesimup, zebit, kats
 ```
 
-The adapter installs the Design Intelligence skill for Claude Code and Codex and writes the selected profile to `.design-intelligence/project.yml`. Existing profile/skill files are not overwritten unless `--force` is passed.
+The adapter writes the selected profile to `.design-intelligence/project.yml` and installs Design DNA, Taste Skill, the selected Anthropic skills, Scroll Craft and the Design Intelligence skill for Claude Code and Codex. Existing profile/Design Intelligence skill files are not overwritten unless `--force` is passed.
 
 ## Run an audit
 
