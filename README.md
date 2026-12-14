@@ -4,18 +4,21 @@ A shared design and agent-workflow reference for Case De Luevra. This repository
 
 ## Agent design toolkit
 
-Four upstream systems are integrated as installable project skills:
+Seven upstream specialist systems are integrated as installable project skills; Design Intelligence is the eighth shared system:
 
 - **Design DNA** — https://github.com/zanwei/design-dna — reference analysis and reusable design profiles.
 - **Anthropic Skills** — https://github.com/anthropics/skills — `frontend-design`, `webapp-testing` and `skill-creator`.
 - **Taste Skill** — https://github.com/Leonxlnx/taste-skill — art direction, authentic visual assets and frontend quality gates.
 - **Scroll Craft** — https://github.com/nateherkai/scroll-craft — intentional scroll storytelling, layered heroes and responsive motion verification.
+- **Impeccable** — https://github.com/pbakaus/impeccable — design critique, audits and frontend polish.
+- **GSAP Skills** — https://github.com/greensock/gsap-skills — timelines, ScrollTrigger, framework usage and animation performance.
+- **Three.js Skills** — https://github.com/CloudAI-X/threejs-skills — 3D scenes, lighting, materials, loaders and performance.
 
 Run `bash scripts/install-agent-toolkit.sh` from this repository root to install the upstream skills for Claude Code and Codex. Requirements: Git, Node.js/npm and network access. Restart agent sessions after installation.
 
 ## Design Intelligence Engine
 
-The shared audit engine provides:
+Design Intelligence is the eighth system. The shared audit engine provides:
 - a reusable `design-intelligence` agent skill for Claude Code and Codex;
 - separate profiles for Case De Luevra, KesimUp, ZeBit and KATS;
 - evidence-backed visual, responsive, motion, accessibility, performance and frontend audits;
