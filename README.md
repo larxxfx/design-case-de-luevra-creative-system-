@@ -15,6 +15,7 @@ Read these documents before planning or producing work:
 2. `creative/REFERENCE-AND-MOTION-DIRECTION.md`
 3. `workflows/WORKING-AGREEMENT.md`
 4. `handoff/CLAUDE-FIRST-MISSION.md`
+5. `workflows/VISUAL-CONSISTENCY-AND-RELEASE-STANDARD.md` (non-negotiable)
 
 ## Important
 This repository is the laboratory. The existing website repository remains the production source. Do not merge repositories or deploy anything automatically. Approved and tested components, styles, assets, and documentation will later be ported into the website through reviewed pull requests.

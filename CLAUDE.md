@@ -15,3 +15,5 @@ Products are protective/accessory cases for IQOS ILUMA devices, not phone cases.
 Motion must be purposeful, cinematic, lightweight, accessible, and responsive. No fake 360-degree spin from a still image. Respect reduced-motion. Treat iPhone Safari and iPad Safari as first-class targets; recompose layouts instead of squeezing desktop.
 
 Inspect before editing. Make small reviewable changes. Never merge, deploy, change DNS/domains, alter production settings, or spend money without explicit user approval. Report actual tests and files changed.
+
+Follow `workflows/VISUAL-CONSISTENCY-AND-RELEASE-STANDARD.md` in every website implementation: one coherent visual identity, accurate product/image/text association, no overflow or clipping, deliberate desktop/tablet/mobile layouts, and a zero-known-defect release with honest test reporting. Never merge or deploy without the owner's approval.
