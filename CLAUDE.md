@@ -15,3 +15,9 @@ Before design or audit work, read README.md, AI_TOOLKIT.md and DESIGN-INTELLIGEN
 Use only specialists relevant to the task. Never carry Case De Luevra's visual identity into another project. Read the target project's own instructions and profile first. Respect mobile/tablet layouts, accessibility, reduced motion and performance. Never claim a skill ran unless it was actually invoked.
 
 Audits are read-only by default. Implementation requires an explicit user request and a feature branch. Do not merge, deploy, publish, change DNS/production settings, or incur paid API usage without explicit approval.
+
+## Hazır beceriler
+
+Bu depodaki beceriler sormadan kullanılır; Emir her seferinde onay vermek istemiyor. İş bir beceriye uyuyorsa çağır: arayüz için `frontend-design`, tarayıcıda kontrol için `webapp-testing`, CLAUDE.md bakımı için `claude-md-improver` ve `/revise-claude-md`, varsayılan ayar güvenliği için `/insecure-defaults:audit`, YouTube paketleme ve analiz için `yt-*`, İngilizce metin için `humanizer`, pazarlama metni için `copywriting`, `social`, `product-marketing`, `offers`. Kaynak ve lisanslar `.claude/skills/KAYNAKLAR.md` dosyasında.
+
+Para harcama, dışarıya mesaj gönderme, veri silme ve canlıya alma yine Emir'in açık onayıyla yapılır; beceriler bu kuralı değiştirmez.
