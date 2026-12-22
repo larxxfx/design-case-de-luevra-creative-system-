@@ -15,3 +15,8 @@ Before design or audit work, read README.md, AI_TOOLKIT.md and DESIGN-INTELLIGEN
 Use only specialists relevant to the task. Never carry Case De Luevra's visual identity into another project. Read the target project's own instructions and profile first. Respect mobile/tablet layouts, accessibility, reduced motion and performance. Never claim a skill ran unless it was actually invoked.
 
 Audits are read-only by default. Implementation requires an explicit user request and a feature branch. Do not merge, deploy, publish, change DNS/production settings, or incur paid API usage without explicit approval.
+
+## Core skill set
+`.claude/skills/` holds the core skills shared across all of Emir's projects; sources and licenses are in `.claude/skills/KAYNAKLAR.md`. Use them without asking whenever the task fits: `frontend-design` for UI, `webapp-testing` for browser verification, `playwright-cli` for browsing, screenshots and page recordings, `claude-md-improver` and `/revise-claude-md` for CLAUDE.md upkeep, `/insecure-defaults:audit` for insecure defaults, `yt-*` for YouTube packaging and analysis, `humanizer` for English prose, `copywriting`, `social`, `product-marketing`, `offers` for marketing copy, `social-media-manager` for social calendars and strategy, `social-media-analyzer` for social metrics.
+- Ask Emir before using `playwright-cli` to sign in, submit a form, post or buy anything. No scraping of social platforms.
+- These skills do not change the approval rules above (merge, deploy, publish, paid usage, deletion).
