@@ -22,3 +22,12 @@ Audits are read-only by default. Implementation requires an explicit user reques
 - These skills do not change the approval rules above (merge, deploy, publish, paid usage, deletion).
 
 - `cook` ([Leonxlnx/cook](https://github.com/Leonxlnx/cook) `5e321f1`, MIT, `.claude/skills/LICENSE-cook`) runs only when Emir types `/cook` (`disable-model-invocation: true` was added to its front matter; nothing else changed). It is not in the use-without-asking list: it runs for hours and uses limits fast, so never start or suggest it on your own. Approval rules for publishing, merging and deployment still apply while it runs.
+
+## Video araçları (23 Aralık 2026)
+Kaynak ve lisanslar `.claude/skills/KAYNAKLAR.md` dosyasında. Bunlar da temel setin parçası; iş uyuyorsa sormadan kullanılır (graphify ve caveman hariç, onlar yalnızca Emir yazınca çalışır).
+- Superpowers akışı: yeni özellik veya büyük değişiklikte `brainstorming` → `writing-plans` → `test-driven-development` → `executing-plans` → `requesting-code-review` → `verification-before-completion`; hata ayıklamada `systematic-debugging`. Küçük işte akış atlanır. `subagent-driven-development` iş gerçekten paralel bölünebiliyorsa kullanılır; alt ajan zorunlu değil. Bitmiş iş projenin kendi test veya kontrol komutuyla bir kez denetlenir.
+- `ponytail`: kod yazmadan önce aynı işi yapan kod projede var mı bak, varsa onu kullan; istenmeyen özellik, ayar ve soyutlama ekleme. `ponytail-review` gereksiz ve tekrar eden kodu bulmak için.
+- `graphify`: dosyalar arası bağımlılık grafiği. Yalnızca Emir `/graphify` yazınca çalışır, çünkü `graphifyy` Python paketini kurar ve büyük projede uzun sürer. `graphify-out/` klasörü varsa "X neye bağlı", "Y'yi kim çağırıyor" gibi sorularda önce oradaki `GRAPH_REPORT.md` ve `graph.json` kullanılır.
+- `caveman`: yalnızca Emir `/caveman` yazınca açılır, "stop caveman" ya da "normal mode" ile kapanır. Kapalıyken yanıtlar her zamanki gibi tam Türkçe cümlelerle yazılır.
+- Çalışma kuralları (Karpathy): önce düşün, varsayımı söyle, belirsizse sor; en basit çözümü seç; yalnızca işin gerektirdiği satırlara dokun, çevredeki kodu düzeltmeye kalkma; başarı ölçütünü baştan yaz ve test ya da kontrol komutuyla doğrula. Ayrıntı `andrej-karpathy-skills` eklentisinde (`.claude/settings.json`).
+- Bu araçlar onay kurallarını (birleştirme, canlıya alma, yayın, ödeme, silme) değiştirmez.
