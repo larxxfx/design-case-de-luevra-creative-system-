@@ -57,3 +57,40 @@ Notlar:
 - `caveman` kapalıyken hiçbir etkisi yoktur; açıkken yanıtları kısaltır, kod ve hata metinlerini olduğu gibi bırakır.
 - Superpowers becerileri kancasız kopyalandı; eklentinin oturum başında büyük harfli uyarı metni yükleyen kancası alınmadı. Becerilerdeki `superpowers:<ad>` atıfları bu klasördeki `<ad>` becerisini gösterir; burada olmayanlar (ör. `finishing-a-development-branch`) atlanır. `brainstorming` ve `writing-plans` belgelerini `docs/superpowers/` altına yazar.
 - claude-mem kurulmadı: her araç çağrısında çalışan kancalar ve arka planda yerel bir sunucu ister, oturum özetleri için ek model kullanımı harcar; bulut oturumunda veritabanı oturumla silinir. Emir'in kararı bekleniyor.
+
+## Ortak ajan ve beceri seti (29 Aralık 2026)
+Dosyalar Emir'in diğer projelerindeki (`web-vitrudio-site`, `Case-De-Louvre`, `KATS`) kopyalardan alındı; üst kaynak sürümleri oradaki kayıtlarda. Lisans metni her becerinin kendi klasöründe.
+
+| Beceri | Üst kaynak | Lisans |
+|---|---|---|
+| `dispatching-parallel-agents`, `receiving-code-review`, `using-git-worktrees`, `finishing-a-development-branch`, `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
+| `design-dna` | [zanwei/design-dna](https://github.com/zanwei/design-dna) | MIT |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| `scroll-craft` | [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft) | MIT |
+| `apple-design` | Emil Kowalski | MIT |
+| `better-typography`, `better-colors`, `better-layout`, `better-ui` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT |
+| `emil-design-eng`, `choreograph` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
+| `logo-design` | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | MIT |
+| `printdesign` | [gh-samk/printdesign](https://github.com/gh-samk/printdesign) | MIT |
+| `vitrudio-tasarim`, `vitrudio-grafik` | [larxxfx/web-vitrudio-site](https://github.com/larxxfx/web-vitrudio-site) | VİTRUDİO'nun kendi becerisi |
+| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
+| `gsap-frameworks`, `gsap-performance`, `gsap-plugins`, `gsap-react`, `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
+| `threejs-animation`, `threejs-asset-pipeline`, `threejs-fundamentals`, `threejs-geometry`, `threejs-interaction`, `threejs-lighting`, `threejs-loaders`, `threejs-materials`, `threejs-performance`, `threejs-postprocessing`, `threejs-react-three-fiber`, `threejs-shaders`, `threejs-textures` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT |
+| `supabase`, `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) | MIT |
+| `workers-best-practices`, `wrangler` | [cloudflare/skills](https://github.com/cloudflare/skills) | Apache-2.0 |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT |
+| `explainer-video` | [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | MIT |
+| `walk-in` | [Motionsites-AI/walk-in-skill](https://github.com/Motionsites-AI/walk-in-skill) | MIT |
+| `video-editing-skill` | [social-media-skills/video-editing-skill](https://github.com/social-media-skills/video-editing-skill) | MIT |
+| `ig-reel`, `ig-carousel`, `ig-profile` | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
+| `seo-audit`, `cro`, `sales-enablement` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT |
+| `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+| `blender-studyo` | kendi becerimiz | MIT |
+
+Ajanlar (`.claude/agents/`): `blender-yapimci`, `blender-denetci`, `grafik-tasarimci`, `tasarim-denetci`, `qa-reviewer`, `impeccable-asset-producer`, `impeccable-documenter`, `impeccable-finish-reviewer`, `impeccable-manual-edit-applier`, `impeccable-motion-reviewer`. `impeccable-*` ajanları pbakaus/impeccable (Apache-2.0), kalanlar kendi dosyalarımız.
+
+Bilerek alınmayanlar:
+- Ruflo becerileri, ajanları ve komutları: çoğu kurulu olmayan `claude-flow` sunucusunu, sürümü sabitlenmemiş `npx` paketlerini ya da ücretli Flow Nexus hizmetini ister.
+- Ruflo'nun ödeme yapan ajanı, her adımda kod çalıştıran kancaları ve claude-mem.
+- Bilgisayarda açık Blender isteyen 94 beceri ve aynı işi anlatan öbür Blender setleri; `blender-studyo` bulutta tek başına yeterli.
+- Başka projeye özel beceri ve ajanlar.

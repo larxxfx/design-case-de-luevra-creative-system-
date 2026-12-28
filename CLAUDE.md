@@ -31,3 +31,26 @@ Kaynak ve lisanslar `.claude/skills/KAYNAKLAR.md` dosyasında. Bunlar da temel s
 - `caveman`: yalnızca Emir `/caveman` yazınca açılır, "stop caveman" ya da "normal mode" ile kapanır. Kapalıyken yanıtlar her zamanki gibi tam Türkçe cümlelerle yazılır.
 - Çalışma kuralları (Karpathy): önce düşün, varsayımı söyle, belirsizse sor; en basit çözümü seç; yalnızca işin gerektirdiği satırlara dokun, çevredeki kodu düzeltmeye kalkma; başarı ölçütünü baştan yaz ve test ya da kontrol komutuyla doğrula. Ayrıntı `andrej-karpathy-skills` eklentisinde (`.claude/settings.json`).
 - Bu araçlar onay kurallarını (birleştirme, canlıya alma, yayın, ödeme, silme) değiştirmez.
+
+## Ortak ajan ve beceri seti (29 Aralık 2026)
+Emir'in isteğiyle bütün projelerdeki ortak set buraya da kuruldu. İş uyuyorsa sormadan kullanılır; kaynak ve lisanslar `.claude/skills/KAYNAKLAR.md` içinde.
+
+| İş | Beceri ya da ajan |
+|---|---|
+| Blender: 3B sahne, ürün görseli, model, web için GLB | `blender-studyo`, `blender-yapimci`, `blender-denetci` (son ikisi ajan). Açık Blender gerekmez, bulutta `bpy` ile çalışır |
+| Tasarımın yönü ve ince ayarı | `vitrudio-tasarim`, `design-dna`, `apple-design`, `impeccable`, `better-typography`, `better-colors`, `better-layout`, `better-ui` |
+| Gönderi, afiş, logo, baskı | `vitrudio-grafik`, `logo-design`, `printdesign`, `grafik-tasarimci` |
+| Biten işe ikinci göz (ajanlar) | `tasarim-denetci`, `qa-reviewer` |
+| Hareket ve kaydırma sahnesi | `emil-design-eng`, `choreograph`, `scroll-craft`, `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` |
+| Three.js ile 3B | `threejs-*` |
+| Video ve Instagram | `explainer-video`, `video-editing-skill`, `ig-reel`, `ig-carousel`, `ig-profile` |
+| Müşteri sitesi, Google, satış | `walk-in`, `seo-audit`, `cro`, `sales-enablement` |
+| Altyapı | `supabase`, `supabase-postgres-best-practices`, `workers-best-practices`, `wrangler` |
+| Güvenlik incelemesi | `security-audit`, rehber modunda; tam denetim yalnızca Emir isterse |
+| Geliştirme akışı | `dispatching-parallel-agents`, `receiving-code-review`, `using-git-worktrees`, `finishing-a-development-branch`, `writing-skills` |
+| Yeni beceri yazmak | `skill-creator` |
+
+- Bu projenin kendi marka kimliği, renkleri ve kuralları becerilerdeki genel önerilerden önce gelir.
+- `impeccable` betikleri ilk çalıştırmada derlenmiş bir motor indirir. İndirmeden önce Emir'e sorulur; yönergeleri motor olmadan da okunabilir.
+- `ig-reel` puanlayıcısı İngilizce kelimelere bakar, Türkçe metinde ölçü alınmaz. `explainer-video` için Chrome ya da Chromium gerekir.
+- Onay kuralları (birleştirme, canlıya alma, yayın, ödeme, silme) değişmez.
